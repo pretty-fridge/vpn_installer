@@ -11,6 +11,7 @@ systemctl disable sub-convert.timer sub-http.service vpntester.timer
 rm -f /etc/systemd/system/{sub-convert.service,sub-convert.timer,sub-http.service,vpntester.service,vpntester.timer}
 rm -f /usr/local/bin/{vpntester,sub-convert,enable-sub-import}
 rm -f /etc/home-vpn.env
+rm -rf /usr/local/etc/v2raya
 systemctl daemon-reload
 
 echo "Всё успешно удалено"

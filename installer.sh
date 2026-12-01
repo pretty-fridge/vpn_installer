@@ -3,8 +3,7 @@ set -euo pipefail
 
 V2RAYA_INSTALLER_URL="https://github.com/v2rayA/v2rayA-installer/raw/main/installer.sh"
 MY_REPO="https://raw.githubusercontent.com/pretty-fridge/vpn_installer/main"
-source /etc/home-vpn.env
-V2RAYA_URL="$V2RAYA_URL:2017"
+V2RAYA_URL="http://127.0.0.1:2017"
 
 declare -A SYSTEMD_SHA256=(
   ["sub-convert.service"]="7e6c5224c1e3fcb7535fe8266a5386ced4bb8d4ad5ca89aef5d2e5d116aff9fd"
@@ -15,11 +14,11 @@ declare -A SYSTEMD_SHA256=(
 )
 
 declare -A SCRIPTS_SHA256=(
-  ["sub-convert"]="0fc8750261ab42b58747d9ef0a104b6ddecbd99c6a01fa22aaacc15ac2a85531"
+  ["sub-convert"]="29e7ba47d477d98c1227a4000c2ef9c6785c1bb5990a9ea47812fe466593a917"
   ["vpntester"]="ee6870278e1d9774d526bca0465a2058b92a05979e9f34952b9991f895ebe497"
   ["example.env"]="f88d1273cfbf4c022ff3a023881398430b0abbf1ddf1c41faf9210b6996f4ba0"
   ["RoutingA.txt"]="9bf656047da2f09b14485400d86e36ce2cf4aac6e877454932f098712394663b"
-  ["enable-sub-import"]="20bd0873301891910ff1f6849cc184142009b1e3c3531528904defe08739b635"
+  ["enable-sub-import"]="6ba0ef72d0700e2283fe98c6f156b81bc52c6a74271b2e2ce834e0dfbec22b77"
 )
 
 TMP_DIR="$(mktemp -d)"
@@ -187,7 +186,7 @@ for file_name in "${!SCRIPTS_SHA256[@]}"; do
   tmp_file="$TMP_DIR/$file_name"
   dest_file="/usr/local/bin/$file_name"
 
-  wget -O "$tmp_file" "$MY_REPO/$file_name"
+  wget -qO "$tmp_file" "$MY_REPO/$file_name"
   if ! check_hash "$file_name" SCRIPTS_SHA256; then
     exit 1
   fi

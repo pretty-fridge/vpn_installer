@@ -2,7 +2,7 @@
 set -euo pipefail
 
 URL="__VPNURL__"
-HWID="127e7497eb1e40089899af0443676173"
+HWID="127e7497eb1e40089899af0443676171"
 OUTDIR=/var/www/sub
 mkdir -p "$OUTDIR"
 TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
