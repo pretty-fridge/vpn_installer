@@ -6,7 +6,7 @@ set_subscription() {
     local payload
 
     payload="$(jq -nc  '{url: "http://127.0.0.1:8099/sub.txt", kind: "subscription","bypassProxy":true}')"
-    curl -sSf -X POST "$V2RAYA_URL:2017/api/import" \
+    curl -v -X POST "$V2RAYA_URL:2017/api/import" \
     -H "Authorization: Bearer $V2RAYA_TOKEN" \
     -H "Content-Type: application/json" \
     -d "$payload" > /dev/null || echo "Не удалось экспортировать подписку в v2raya" >&2

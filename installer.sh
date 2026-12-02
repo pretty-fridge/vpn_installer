@@ -18,7 +18,7 @@ declare -A SCRIPTS_SHA256=(
   ["vpntester"]="ee6870278e1d9774d526bca0465a2058b92a05979e9f34952b9991f895ebe497"
   ["example.env"]="f88d1273cfbf4c022ff3a023881398430b0abbf1ddf1c41faf9210b6996f4ba0"
   ["RoutingA.txt"]="9bf656047da2f09b14485400d86e36ce2cf4aac6e877454932f098712394663b"
-  ["enable-sub-import"]="6ba0ef72d0700e2283fe98c6f156b81bc52c6a74271b2e2ce834e0dfbec22b77"
+  ["enable-sub-import"]="e1a59232386483d8450065619e9e215587424cf4e8d09224af1819dfa78f7ac6"
 )
 
 TMP_DIR="$(mktemp -d)"
@@ -150,7 +150,7 @@ apt install -y wget curl jq openssl
 install -d -m 755 -o "$target_user" -g "$target_user" /var/www/sub
 
 echo "Запуск установки v2rayA с Xray..."
-if ! sudo sh -c "$(wget -qO- https://github.com/v2rayA/v2rayA-installer/raw/main/installer.sh)" @ --with-v2ray; then
+if ! sh -c "$(wget -qO- https://github.com/v2rayA/v2rayA-installer/raw/main/installer.sh)" @ --with-xray; then
   echo "Ошибка при выполнении установщика v2rayA." >&2
   exit 1
 fi
