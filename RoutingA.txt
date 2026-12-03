@@ -3,7 +3,8 @@ default: direct
 #Чтобы исправить это, вам нужно использовать мобильный прокси в дополнение к вашему впн.
 #Введите вместо mobpool.proxy.market адрес, который даст ваш прокси провайдер,
 #а так же имя пользователя и пароль внутри одинарных кавычек в соответствущих полях ниже
-#и раскомментируйте все строки короторые оканчиваются на -> gemini
+#и раскомментируйте 4 строки ниже
+#domain(mobpool.proxy.market) -> proxy
 #outbound: gemini = socks(address: mobpool.proxy.market, port: 10000, user: '', pass: '')
 #domain(generativelanguage.googleapis.com, www.googleapis.com, apis.google.com, gemini.google.com) -> gemini
 #domain(geminiweb-pa.clients6.google.com) -> gemini

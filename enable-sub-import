@@ -68,8 +68,8 @@ set_subscription "$reply"
 TOUCH_RESPONSE=$(curl -fsSL -H "Authorization: Bearer $V2RAYA_TOKEN" "$V2RAYA_URL:2017/api/touch")
 PAYLOAD=$(generate_touches_payload "$TOUCH_RESPONSE")
 
-if true ; then
-    echo "Настройка успешно завершена, зайдите в v2raya (раздел прокси) и добавьте все сервера в группу PROXY. После этого запустите VPN"
+if add_all_servers "$PAYLOAD"; then
+    echo "Настройка успешно завершена, зайдите в v2raya и проверьте корректность импорта подписки и включите ВПН"
 else
     exit 1
 fi

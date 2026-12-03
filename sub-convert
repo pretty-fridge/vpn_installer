@@ -15,9 +15,18 @@ curl -fsSL --max-time 30 -A "Happ/2.7.0" \
 jq -r '
   .[]
   | select((.remarks // "") | test("Обход|Россия|ОБХОД";"i") | not)
-  | select(any(.outbounds[]?; .protocol=="vless"))
   | . as $c
-  | [.outbounds[] | select(.protocol=="vless")] | to_entries[]
+  | [
+      .outbounds[]?
+      | select(
+          .protocol == "vless"
+          and .streamSettings.security == "reality"
+          and ((.streamSettings.network // "tcp") == "tcp")
+          and ((.streamSettings.realitySettings.publicKey // "") | length > 0 and . != "null")
+          and ((.streamSettings.realitySettings.serverName // "") | length > 0 and . != "null")
+        )
+    ]
+  | to_entries[]
   | .key as $i | .value as $o
   | $o.settings.vnext[0] as $v | $v.users[0] as $u | $o.streamSettings.realitySettings as $r
   | "vless://\($u.id)@\($v.address):\($v.port)?encryption=none&flow=\($u.flow // "")&security=reality&sni=\($r.serverName)&fp=\($r.fingerprint // "chrome")&pbk=\($r.publicKey)&sid=\($r.shortId // "")&type=tcp#\((($c.remarks|gsub("\\s+";" ")) + " " + ($i|tostring)) | @uri)"

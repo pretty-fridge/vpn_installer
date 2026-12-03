@@ -14,11 +14,11 @@ declare -A SYSTEMD_SHA256=(
 )
 
 declare -A SCRIPTS_SHA256=(
-  ["sub-convert"]="29e7ba47d477d98c1227a4000c2ef9c6785c1bb5990a9ea47812fe466593a917"
+  ["sub-convert"]="13207729645dcf4708bd2bc41225b5ee45c0f783f3924b5dddc2710e17cfe896"
   ["vpntester"]="ee6870278e1d9774d526bca0465a2058b92a05979e9f34952b9991f895ebe497"
   ["example.env"]="f88d1273cfbf4c022ff3a023881398430b0abbf1ddf1c41faf9210b6996f4ba0"
-  ["RoutingA.txt"]="9bf656047da2f09b14485400d86e36ce2cf4aac6e877454932f098712394663b"
-  ["enable-sub-import"]="d1a9de88b587ea4899c76774afcebb81867d88d00e46edca0cc81027a824bc0f"
+  ["RoutingA.txt"]="150259da9ec0875f2c61cf7ec7887e421fa36e1543d1f77efa4ad2a3be9278db"
+  ["enable-sub-import"]="6ba0ef72d0700e2283fe98c6f156b81bc52c6a74271b2e2ce834e0dfbec22b77"
 )
 
 TMP_DIR="$(mktemp -d)"
@@ -234,4 +234,4 @@ curl -sSf -X PUT "$V2RAYA_URL/api/setting" \
 set_routinga
 echo "Конфигурация v2raya успешно завершена"
 panel_url=$(hostname -I | awk '{print $1}')
-print_finish_summary "$panel_url" "$ADMIN_USER" "$ADMIN_PASS"
+print_finish_summary "http://$panel_url:2017" "$ADMIN_USER" "$ADMIN_PASS"
