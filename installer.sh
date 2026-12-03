@@ -14,7 +14,7 @@ declare -A SYSTEMD_SHA256=(
 )
 
 declare -A SCRIPTS_SHA256=(
-  ["sub-convert"]="13207729645dcf4708bd2bc41225b5ee45c0f783f3924b5dddc2710e17cfe896"
+  ["sub-convert"]="e7779960571f010fad5040bb3f651e4831ff54a99e0b73d509e5d4d6546ae4df"
   ["vpntester"]="ee6870278e1d9774d526bca0465a2058b92a05979e9f34952b9991f895ebe497"
   ["example.env"]="f88d1273cfbf4c022ff3a023881398430b0abbf1ddf1c41faf9210b6996f4ba0"
   ["RoutingA.txt"]="150259da9ec0875f2c61cf7ec7887e421fa36e1543d1f77efa4ad2a3be9278db"
@@ -150,7 +150,7 @@ apt install -y wget curl jq openssl iptables
 install -d -m 755 -o "$target_user" -g "$target_user" /var/www/sub
 
 echo "Запуск установки v2rayA с Xray..."
-if ! sh -c "$(wget -qO- https://github.com/v2rayA/v2rayA-installer/raw/main/installer.sh)" @ --with-xray; then
+if ! sh -c "$(wget -qO- "$V2RAYA_INSTALLER_URL")" @ --with-xray; then
   echo "Ошибка при выполнении установщика v2rayA." >&2
   exit 1
 fi
@@ -176,6 +176,17 @@ for file_name in "${!SYSTEMD_SHA256[@]}"; do
   cp "$tmp_file" "$dest_file"
   chmod 644 "$dest_file"
 done
+
+cat <<'EOF' > /etc/sysctl.d/99-v2raya-gateway.conf
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.all.rp_filter = 0
+net.ipv4.conf.default.rp_filter = 0
+EOF
+
+sysctl --system
+
 echo "Файлы systemd успешно проверены и установлены"
 
 ADMIN_USER="admin"
