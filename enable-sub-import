@@ -6,7 +6,7 @@ set_subscription() {
     local payload
 
     payload="$(jq -nc  '{url: "http://127.0.0.1:8099/sub.txt", kind: "subscription","bypassProxy":true}')"
-    curl -v -X POST "$V2RAYA_URL:2017/api/import" \
+    curl -sSf -X POST "$V2RAYA_URL:2017/api/import" \
     -H "Authorization: Bearer $V2RAYA_TOKEN" \
     -H "Content-Type: application/json" \
     -d "$payload" > /dev/null || echo "Не удалось экспортировать подписку в v2raya" >&2
@@ -68,8 +68,8 @@ set_subscription "$reply"
 TOUCH_RESPONSE=$(curl -fsSL -H "Authorization: Bearer $V2RAYA_TOKEN" "$V2RAYA_URL:2017/api/touch")
 PAYLOAD=$(generate_touches_payload "$TOUCH_RESPONSE")
 
-if add_all_servers "$PAYLOAD"; then
-    echo "Настройка успешно завершена, зайдите в v2raya и проверьте корректность импорта подписки и включите ВПН"
+if true ; then
+    echo "Настройка успешно завершена, зайдите в v2raya (раздел прокси) и добавьте все сервера в группу PROXY. После этого запустите VPN"
 else
     exit 1
 fi
